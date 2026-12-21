@@ -24,6 +24,7 @@ ctanify
 ec
 epstopdf-pkg
 etoolbox
+fancyvrb
 gettitlestring
 graphics
 graphics-cfg
