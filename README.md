@@ -9,7 +9,6 @@ Please report issues concerning this package at the GitHub repository at <https:
 
 ## Features
 
-- utf8
 - options for all required text on the coverpage
 - tagged PDF: with `\DocumentMetadata{tagging=on}` (see the [LaTeX Tagging Project](https://latex3.github.io/tagging-project/)), the cover page and the affirmation are tagged, and the logo gets the university name as alternative text; see [`tests/TEST_english_tagged.tex`](tests/TEST_english_tagged.tex)
 
@@ -28,19 +27,21 @@ An example can be found in [demo.tex](demo.tex).
 
 Just include the package with all options specified:
 
-    \usepackage[
-        title={Super relevant evaluation of new blackhole-generation method},
-        author={Max Musterjunge},
-        type=bachelor,
-        institute=iaas,
-        studyprogram=cs,
-        examiner={Prof.\ Dr.\ Hans Mustermann},
-        advisor={Otto Normalverbraucher, M.Sc.},
-        startdate={2027-04-01},
-        enddate={2027-09-30},
-        language=english,
-        logo={unilogo}
-    ]{scientific-thesis-cover}
+```latex
+\usepackage[
+    title={Super relevant evaluation of new blackhole-generation method},
+    author={Max Musterjunge},
+    type=bachelor,
+    institute=iaas,
+    studyprogram=cs,
+    examiner={Prof.\ Dr.\ Hans Mustermann},
+    advisor={Otto Normalverbraucher, M.Sc.},
+    startdate={2027-04-01},
+    enddate={2027-09-30},
+    language=english,
+    logo={unilogo}
+]{scientific-thesis-cover}
+```
 
 Afterwards you can create the cover using `\Coverpage` and get the affirmation text by using `\Affirmation`
 
@@ -145,14 +146,10 @@ This package supports the following options:
 
 Option values may contain `\\` and commands, e.g., to state a department below the institute or to name two advisors:
 
-    institute={IPVS\\Application of Parallel and Distributed Systems},
-    advisor={Otto Normalverbraucher,\ M.Sc.\\Prof.\ Dr.\ Black},
-
-Each block is centered (institute) or left-aligned (examination data) line by line.
-With an older LaTeX distribution, load `kvoptions-patch` **before** the document class to keep `\\` in option values:
-
-    \RequirePackage{kvoptions-patch}
-    \documentclass[twoside]{article}
+```latex
+institute={IPVS\\Application of Parallel and Distributed Systems},
+advisor={Otto Normalverbraucher,\ M.Sc.\\Prof.\ Dr.\ Black},
+```
 
 ## How to release
 
